@@ -24,7 +24,7 @@ export default async function handler(req, res) {
         inputs: [text.trim()],
         target_language_code: 'hi-IN',
         speaker: speaker,
-        model: 'bulbul:v2',
+        model: 'bulbul:v3',
         enable_preprocessing: true
       })
     });
