@@ -671,7 +671,7 @@
     </div>
   </div>
 
-  <!-- MAIN SCRIPT (PURE AI VOICE — CHARON — NO ROBOTIC BROWSER FALLBACK) -->
+  <!-- MAIN SCRIPT (WELCOME.MP3 + PURE GEMINI AI VOICE CHARON) -->
   <script>
     var isMuted = false;
     var audioCtx = null;
@@ -867,7 +867,7 @@
       });
     };
 
-    /* PURE GEMINI AI TTS (CHARON) — NO TIMEOUT, WAITS & AUTO-PLAYS */
+    /* PURE GEMINI AI TTS (CHARON) — CLEAN PAYLOAD + LOGGING */
     async function fetchGeminiTts(text) {
       var clean = normalizeForTts(text);
       if (!clean) return null;
@@ -878,8 +878,7 @@
         generationConfig: {
           responseModalities: ['AUDIO'],
           speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Charon' } } }
-        },
-        model: 'gemini-2.5-flash-preview-tts'
+        }
       };
 
       try {
@@ -888,7 +887,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ model: 'gemini-2.5-flash-preview-tts', payload: payload })
         });
-        if (!res.ok) return null;
+        if (!res.ok) {
+          var errTxt = await res.text();
+          console.error('TTS API Error:', res.status, errTxt);
+          return null;
+        }
         var json = await res.json();
         var part = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0];
         var data = part && part.inlineData && part.inlineData.data;
@@ -901,7 +904,9 @@
           AUDIO_CACHE.set(clean, audioUrl);
           return audioUrl;
         }
-      } catch (e) {}
+      } catch (e) {
+        console.error('TTS Fetch Exception:', e);
+      }
       return null;
     }
 
