@@ -570,7 +570,7 @@
           </div>
           <div>
             <h3 class="font-serif-title text-2xl font-bold text-[#fff4df]">Apne mann ki baat</h3>
-            <p class="text-xs sm:text-sm text-[#e8d5b5]/80">Jo bhi dil mein hai, likh dijiye. Jawab bolkar bhi sunaya jaayega.</p>
+            <p class="text-xs sm:text-sm text-[#e8d5b5]/80">Jo bhi dil mein hai, likh dijiye. Jawab AI voice mein khud bajega.</p>
           </div>
         </div>
 
@@ -671,17 +671,15 @@
     </div>
   </div>
 
-  <!-- MAIN SCRIPT -->
+  <!-- MAIN SCRIPT (PURE AI VOICE — CHARON — NO ROBOTIC BROWSER FALLBACK) -->
   <script>
     var isMuted = false;
     var audioCtx = null;
     var activeAudioEl = null;
     var AUDIO_CACHE = new Map();
-    var LOCKED_FALLBACK_VOICE = null;
     var speakReqId = 0;
-    var fallbackTimer = null;
 
-    var TTS_STYLE_PREFIX = 'Speak in a deep, warm, serene, devotional Indian male voice with pure Hindi pronunciation, gentle slow pace, and welcoming smile. Say exactly: ';
+    var TTS_STYLE_PREFIX = 'Speak in a deep, warm, serene, devotional Indian male voice with pure natural Hindi/Hinglish pronunciation, gentle slow pace, and comforting tone. Say exactly: ';
     var HERO_TEXT = window.HERO_TEXT;
     var currentEmotionKey = null;
     var currentSpokenText = HERO_TEXT;
@@ -806,12 +804,10 @@
 
     function stopSpeech() {
       speakReqId++;
-      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
       if (activeAudioEl) {
         try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
         activeAudioEl = null;
       }
-      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
       setStatus(isMuted ? 'Muted' : 'Audio Ready', isMuted ? 'bg-red-400' : 'bg-emerald-400', null);
     }
 
@@ -844,50 +840,7 @@
       return new Blob([buffer], { type: 'audio/wav' });
     }
 
-    function getLockedMaleVoice() {
-      if (LOCKED_FALLBACK_VOICE) return LOCKED_FALLBACK_VOICE;
-      try {
-        if (!('speechSynthesis' in window)) return null;
-        var voices = window.speechSynthesis.getVoices() || [];
-        if (!voices.length) return null;
-        var femaleBlacklist = /(female|zira|heera|kalpana|priya|swara|neerja|lekha|veena|samantha|victoria|karen|tessa|fiona)/i;
-        var malePreferred = /(rishi|prabhat|madhur|mohan|david|daniel|male)/i;
-        var nonFemale = voices.filter(function (v) { return !femaleBlacklist.test(v.name || ''); });
-        LOCKED_FALLBACK_VOICE =
-          nonFemale.find(function (v) { var l = (v.lang || '').toLowerCase(); return (l === 'en-in' || l === 'hi-in') && malePreferred.test(v.name || ''); }) ||
-          nonFemale.find(function (v) { var l = (v.lang || '').toLowerCase(); return l === 'en-in' || l === 'hi-in'; }) ||
-          nonFemale.find(function (v) { return malePreferred.test(v.name || ''); }) ||
-          nonFemale[0] || voices[0] || null;
-      } catch (e) {}
-      return LOCKED_FALLBACK_VOICE;
-    }
-
-    function speakBrowserFallback(text, target, reqId) {
-      if (isMuted || reqId !== speakReqId) return;
-      try {
-        if (!('speechSynthesis' in window)) { setStatus('Audio Ready', 'bg-emerald-400', null); return; }
-        window.speechSynthesis.cancel();
-        fallbackTimer = setTimeout(function () {
-          if (isMuted || reqId !== speakReqId) return;
-          try {
-            var fixedVoice = getLockedMaleVoice();
-            var utter = new SpeechSynthesisUtterance(normalizeForTts(text));
-            if (fixedVoice) utter.voice = fixedVoice;
-            utter.lang = (fixedVoice && fixedVoice.lang) ? fixedVoice.lang : 'en-IN';
-            utter.rate = 0.86;
-            utter.pitch = 0.78;
-            utter.volume = 1.0;
-            utter.onstart = function () { if (reqId === speakReqId) setStatus('Speaking...', 'bg-amber-400', target); };
-            utter.onend = function () { if (reqId === speakReqId) setStatus('Audio Ready', 'bg-emerald-400', null); };
-            utter.onerror = function () { if (reqId === speakReqId) setStatus('Audio Ready', 'bg-emerald-400', null); };
-            window.speechSynthesis.resume();
-            window.speechSynthesis.speak(utter);
-          } catch (e) { setStatus('Audio Ready', 'bg-emerald-400', null); }
-        }, 100);
-      } catch (e) { setStatus('Audio Ready', 'bg-emerald-400', null); }
-    }
-
-    /* PERSONAL WELCOME.MP3 */
+    /* PERSONAL WELCOME.MP3 (FALLS BACK TO AI CHARON VOICE IF FILE MISSING) */
     window.playWelcomeMp3 = function () {
       currentSpokenText = normalizeForTts(HERO_TEXT);
       if (isMuted) { setStatus('Muted', 'bg-red-400', null); return; }
@@ -901,14 +854,20 @@
         if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); }
       };
       audio.onerror = function () {
-        if (reqId === speakReqId) { activeAudioEl = null; speakBrowserFallback(HERO_TEXT, 'hero', reqId); }
+        if (reqId === speakReqId) {
+          activeAudioEl = null;
+          window.speakText(HERO_TEXT, 'hero');
+        }
       };
       audio.play().catch(function () {
-        if (reqId === speakReqId) { activeAudioEl = null; setStatus('Ready — Replay dabayein', 'bg-emerald-400', null); }
+        if (reqId === speakReqId) {
+          activeAudioEl = null;
+          window.speakText(HERO_TEXT, 'hero');
+        }
       });
     };
 
-    /* FAST GEMINI TTS (3.5s TIMEOUT) */
+    /* PURE GEMINI AI TTS (CHARON) — NO TIMEOUT, WAITS & AUTO-PLAYS */
     async function fetchGeminiTts(text) {
       var clean = normalizeForTts(text);
       if (!clean) return null;
@@ -923,16 +882,12 @@
         model: 'gemini-2.5-flash-preview-tts'
       };
 
-      var controller = new AbortController();
-      var tid = setTimeout(function () { controller.abort(); }, 3500);
       try {
         var res = await fetch('/api/gemini', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'gemini-2.5-flash-preview-tts', payload: payload }),
-          signal: controller.signal
+          body: JSON.stringify({ model: 'gemini-2.5-flash-preview-tts', payload: payload })
         });
-        clearTimeout(tid);
         if (!res.ok) return null;
         var json = await res.json();
         var part = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0];
@@ -946,7 +901,7 @@
           AUDIO_CACHE.set(clean, audioUrl);
           return audioUrl;
         }
-      } catch (e) { clearTimeout(tid); }
+      } catch (e) {}
       return null;
     }
 
@@ -959,39 +914,37 @@
       var reqId = speakReqId;
 
       if (AUDIO_CACHE.has(clean)) {
-        setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
-        return;
-      }
-
-      setStatus('Preparing voice...', 'bg-amber-300', target);
-      try {
-        await fetchGeminiTts(clean);
-      } catch (e) {}
-      if (reqId === speakReqId && !isMuted) {
-        setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
-      }
-    };
-
-    async function playNow(text, target) {
-      var clean = normalizeForTts(text);
-      if (!clean) return;
-      if (isMuted) toggleMute();
-      stopSpeech();
-      var reqId = speakReqId;
-
-      if (AUDIO_CACHE.has(clean)) {
         setStatus('Speaking...', 'bg-amber-400', target);
         try {
           var cachedAudio = new Audio(AUDIO_CACHE.get(clean));
           activeAudioEl = cachedAudio;
           cachedAudio.onended = function () { if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); } };
-          cachedAudio.onerror = function () { if (reqId === speakReqId) { activeAudioEl = null; speakBrowserFallback(clean, target, reqId); } };
           await cachedAudio.play();
           return;
-        } catch (e) {}
+        } catch (e) {
+          setStatus('Tap Replay to Listen', 'bg-emerald-400', null);
+          return;
+        }
       }
-      speakBrowserFallback(clean, target, reqId);
-    }
+
+      setStatus('Preparing AI voice...', 'bg-amber-300', target);
+      var audioUrl = await fetchGeminiTts(clean);
+      if (isMuted || reqId !== speakReqId) return;
+
+      if (audioUrl) {
+        try {
+          var audio = new Audio(audioUrl);
+          activeAudioEl = audio;
+          audio.onplay = function () { if (reqId === speakReqId) setStatus('Speaking...', 'bg-amber-400', target); };
+          audio.onended = function () { if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); } };
+          await audio.play();
+        } catch (e) {
+          setStatus('Tap Replay to Listen', 'bg-emerald-400', null);
+        }
+      } else {
+        setStatus('AI Voice Unavailable', 'bg-red-400', null);
+      }
+    };
 
     function replayHeroBlessing() {
       if (isMuted) toggleMute();
@@ -1000,16 +953,18 @@
     }
 
     function replaySeekh() {
+      if (isMuted) toggleMute();
       playTempleBell(false);
-      playNow(currentSpokenText, 'sanctuary');
+      window.speakText(currentSpokenText, 'sanctuary');
     }
 
     function replayCurrent() {
+      if (isMuted) toggleMute();
       playTempleBell(false);
       if (currentSpokenText === normalizeForTts(HERO_TEXT)) {
         window.playWelcomeMp3();
       } else {
-        playNow(currentSpokenText, 'sanctuary');
+        window.speakText(currentSpokenText, 'sanctuary');
       }
     }
 
@@ -1025,7 +980,7 @@
       setStatus(isMuted ? 'Muted' : 'Audio Ready', isMuted ? 'bg-red-400' : 'bg-emerald-400', null);
     }
 
-    /* FAST AI SEEKH (3s TIMEOUT + INSTANT FALLBACK) */
+    /* DYNAMIC AI SEEKH */
     async function fetchAiSeekh(key, labelText) {
       var history = recentSeekhHistory[key] || [];
       var avoidClause = history.length > 0 ? ' Avoid repeating: ' + history.slice(-4).join(' | ') : '';
@@ -1034,24 +989,22 @@
         systemInstruction: { parts: [{ text: 'You are Lord Hanuman speaking in warm everyday Hinglish. No markdown, asterisks, or emojis.' }] }
       };
 
-      var controller = new AbortController();
-      var tid = setTimeout(function () { controller.abort(); }, 3000);
-      try {
-        var res = await fetch('/api/gemini', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'gemini-2.0-flash', payload: payload }),
-          signal: controller.signal
-        });
-        clearTimeout(tid);
-        if (res.ok) {
+      var models = ['gemini-2.5-flash-preview-09-2025', 'gemini-2.0-flash'];
+      for (var i = 0; i < models.length; i++) {
+        try {
+          var res = await fetch('/api/gemini', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: models[i], payload: payload })
+          });
+          if (!res.ok) continue;
           var json = await res.json();
           var text = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
           if (text && text.trim()) {
             return { text: text.trim().replace(/\*/g, '').replace(/^["“]|["”]$/g, ''), isAi: true };
           }
-        }
-      } catch (e) { clearTimeout(tid); }
+        } catch (e) {}
+      }
 
       var data = EMOTION_SEEKH[key];
       var idx = emotionIndexMap[key] || 0;
@@ -1107,7 +1060,7 @@
       selectEmotion(key, btn);
     }
 
-    /* CHAT + QUICK REPLY */
+    /* CHAT */
     var lastFallbackReply = '';
     var fallbackCategoryIndex = {};
     var GENERAL_FALLBACK_REPLIES = [
@@ -1155,17 +1108,15 @@
         systemInstruction: { parts: [{ text: 'You are Lord Hanuman replying in warm, natural Hinglish in 2 short sentences. No markdown, asterisks, or emojis.' }] }
       };
 
-      var controller = new AbortController();
-      var tid = setTimeout(function () { controller.abort(); }, 3000);
-      try {
-        var res = await fetch('/api/gemini', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'gemini-2.0-flash', payload: payload }),
-          signal: controller.signal
-        });
-        clearTimeout(tid);
-        if (res.ok) {
+      var models = ['gemini-2.5-flash-preview-09-2025', 'gemini-2.0-flash'];
+      for (var i = 0; i < models.length; i++) {
+        try {
+          var res = await fetch('/api/gemini', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: models[i], payload: payload })
+          });
+          if (!res.ok) continue;
           var json = await res.json();
           var text = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
           if (text && text.trim()) {
@@ -1173,8 +1124,8 @@
             lastFallbackReply = cleaned;
             return cleaned;
           }
-        }
-      } catch (e) { clearTimeout(tid); }
+        } catch (e) {}
+      }
       return getSmartFallbackReply(userMsg);
     }
 
@@ -1218,12 +1169,6 @@
     }
 
     /* INIT */
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = function () { if (!LOCKED_FALLBACK_VOICE) getLockedMaleVoice(); };
-    }
-    window.addEventListener('DOMContentLoaded', function () {
-      try { if ('speechSynthesis' in window) getLockedMaleVoice(); } catch (e) {}
-    });
     window.addEventListener('load', function () {
       var overlay = document.getElementById('curtain-overlay');
       if (overlay) {
