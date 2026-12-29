@@ -1145,17 +1145,22 @@
       var reqId = speakReqId;
 
       if (AUDIO_CACHE.has(clean)) {
-        setStatus('Speaking...', 'bg-amber-400', target);
-        try {
-          var cachedAudio = new Audio(AUDIO_CACHE.get(clean));
-          activeAudioEl = cachedAudio;
-          cachedAudio.onended = function () { if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); } };
-          cachedAudio.onerror = function () { if (reqId === speakReqId) { activeAudioEl = null; speakBrowserFallback(clean, target, reqId); } };
-          await cachedAudio.play();
-          return;
-        } catch (e) {}
+        setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
+        return;
       }
 
+      setStatus('Preparing voice...', 'bg-amber-300', target);
+      try {
+        var audioUrl = await fetchGeminiTts(clean);
+        if (isMuted || reqId !== speakReqId) return;
+        if (audioUrl) {
+          setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
+          return;
+        }
+      } catch (e) {}
+
+      setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
+    };
       setStatus('Preparing voice...', 'bg-amber-300', target);
       try {
         var audioUrl = await fetchGeminiTts(clean);
