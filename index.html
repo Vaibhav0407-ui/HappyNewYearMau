@@ -44,7 +44,6 @@
     .font-accent { font-family: 'Cinzel', serif; }
     .font-devanagari { font-family: 'Noto Sans Devanagari', sans-serif; }
 
-    /* Cards & Surfaces */
     .devotional-card {
       background: linear-gradient(160deg, rgba(49, 13, 18, 0.94) 0%, rgba(30, 8, 11, 0.97) 100%);
       border: 1px solid var(--border-gold);
@@ -63,7 +62,6 @@
       box-shadow: 0 0 36px rgba(232, 195, 92, 0.28), 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
-    /* Buttons */
     .btn-gold {
       background: linear-gradient(135deg, #f3d573 0%, #d9b040 55%, #b9891e 100%);
       color: #210608;
@@ -84,9 +82,7 @@
       border-color: var(--gold-bright);
     }
 
-    /* =========================================
-       1. OPENING CRIMSON VELVET CURTAIN OVERLAY
-    ========================================== */
+    /* OPENING CRIMSON VELVET CURTAIN OVERLAY */
     #curtain-overlay {
       position: fixed;
       inset: 0;
@@ -115,22 +111,11 @@
       will-change: transform;
     }
 
-    #curtain-left {
-      left: 0;
-      border-right: 3px solid var(--gold-antique);
-      box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.65);
-    }
-
-    #curtain-right {
-      right: 0;
-      border-left: 3px solid var(--gold-antique);
-      box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.65);
-    }
-
+    #curtain-left { left: 0; border-right: 3px solid var(--gold-antique); box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.65); }
+    #curtain-right { right: 0; border-left: 3px solid var(--gold-antique); box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.65); }
     #curtain-left.open { transform: translateX(-100%); }
     #curtain-right.open { transform: translateX(100%); }
 
-    /* Vertical Striped Top Valance */
     .curtain-valance {
       position: absolute;
       top: 0;
@@ -138,24 +123,13 @@
       right: 0;
       height: 54px;
       z-index: 6;
-      background: repeating-linear-gradient(
-        90deg,
-        #5e0a12 0px,
-        #5e0a12 18px,
-        #8a131f 18px,
-        #8a131f 36px
-      );
+      background: repeating-linear-gradient(90deg, #5e0a12 0px, #5e0a12 18px, #8a131f 18px, #8a131f 36px);
       border-bottom: 3px solid var(--gold-antique);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
       transition: transform 1.1s ease-in-out, opacity 0.9s ease;
     }
+    #curtain-overlay.overlay-open .curtain-valance { transform: translateY(-130%); opacity: 0; }
 
-    #curtain-overlay.overlay-open .curtain-valance {
-      transform: translateY(-130%);
-      opacity: 0;
-    }
-
-    /* Bottom Gold Fringe Bar */
     .curtain-fringe {
       position: absolute;
       left: 0;
@@ -163,33 +137,15 @@
       bottom: 0;
       height: 18px;
       z-index: 6;
-      background: repeating-linear-gradient(
-        90deg,
-        #e8c35c 0px,
-        #e8c35c 5px,
-        #2a0609 5px,
-        #2a0609 8px
-      );
+      background: repeating-linear-gradient(90deg, #e8c35c 0px, #e8c35c 5px, #2a0609 5px, #2a0609 8px);
       border-top: 2px solid #f5d77a;
       transition: transform 1.1s ease-in-out, opacity 0.9s ease;
     }
+    #curtain-overlay.overlay-open .curtain-fringe { transform: translateY(130%); opacity: 0; }
 
-    #curtain-overlay.overlay-open .curtain-fringe {
-      transform: translateY(130%);
-      opacity: 0;
-    }
+    .tassel-drop { transform-origin: top center; animation: tasselSway 4s ease-in-out infinite; }
+    @keyframes tasselSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 
-    /* Hanging Golden Tassels */
-    .tassel-drop {
-      transform-origin: top center;
-      animation: tasselSway 4s ease-in-out infinite;
-    }
-    @keyframes tasselSway {
-      0%, 100% { transform: rotate(-2deg); }
-      50% { transform: rotate(2deg); }
-    }
-
-    /* Center Medallion */
     #curtain-cta {
       position: absolute;
       inset: 0;
@@ -202,11 +158,7 @@
       text-align: center;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    #curtain-overlay.overlay-open #curtain-cta {
-      opacity: 0;
-      transform: scale(0.92);
-      pointer-events: none;
-    }
+    #curtain-overlay.overlay-open #curtain-cta { opacity: 0; transform: scale(0.92); pointer-events: none; }
 
     .medallion-btn {
       width: 196px;
@@ -214,21 +166,11 @@
       border-radius: 9999px;
       background: radial-gradient(circle at 50% 35%, #5c0c15 0%, #310509 80%);
       border: 2px solid var(--gold-bright);
-      box-shadow:
-        0 0 38px rgba(232, 195, 92, 0.38),
-        0 0 75px rgba(230, 81, 0, 0.22),
-        inset 0 0 24px rgba(232, 195, 92, 0.14);
+      box-shadow: 0 0 38px rgba(232, 195, 92, 0.38), 0 0 75px rgba(230, 81, 0, 0.22), inset 0 0 24px rgba(232, 195, 92, 0.14);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .medallion-btn:hover {
-      transform: scale(1.05);
-      box-shadow:
-        0 0 50px rgba(232, 195, 92, 0.55),
-        0 0 90px rgba(230, 81, 0, 0.32),
-        inset 0 0 28px rgba(232, 195, 92, 0.22);
-    }
+    .medallion-btn:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(232, 195, 92, 0.55), 0 0 90px rgba(230, 81, 0, 0.32), inset 0 0 28px rgba(232, 195, 92, 0.22); }
 
-    /* Subtle Curtain Sparkles */
     .spark {
       position: absolute;
       width: 6px;
@@ -239,30 +181,16 @@
       pointer-events: none;
       animation: floatSpark 5s ease-in-out infinite;
     }
-    @keyframes floatSpark {
-      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.45; }
-      50% { transform: translateY(-14px) scale(1.15); opacity: 0.95; }
-    }
+    @keyframes floatSpark { 0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.45; } 50% { transform: translateY(-14px) scale(1.15); opacity: 0.95; } }
 
-    /* Hero & Diya Animations */
     .mandala-spin { animation: spinSlow 44s linear infinite; transform-origin: center; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .diya-flame { transform-origin: center bottom; animation: flicker 1.5s ease-in-out infinite alternate; }
-    @keyframes flicker {
-      0% { transform: scale(0.94, 0.96) rotate(-1.5deg); opacity: 0.88; }
-      50% { transform: scale(1.06, 1.1) rotate(1.5deg); opacity: 1; }
-      100% { transform: scale(0.97, 1.02) rotate(-1deg); opacity: 0.92; }
-    }
+    @keyframes flicker { 0% { transform: scale(0.94, 0.96) rotate(-1.5deg); opacity: 0.88; } 50% { transform: scale(1.06, 1.1) rotate(1.5deg); opacity: 1; } 100% { transform: scale(0.97, 1.02) rotate(-1deg); opacity: 0.92; } }
 
-    .aura-speaking {
-      filter: drop-shadow(0 0 26px rgba(232, 195, 92, 0.9)) brightness(1.12);
-      animation: auraPulse 0.7s ease-in-out infinite alternate;
-    }
-    @keyframes auraPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.04); }
-    }
+    .aura-speaking { filter: drop-shadow(0 0 26px rgba(232, 195, 92, 0.9)) brightness(1.12); animation: auraPulse 0.7s ease-in-out infinite alternate; }
+    @keyframes auraPulse { from { transform: scale(1); } to { transform: scale(1.04); } }
 
     .emotion-card.active {
       border-color: var(--gold-bright);
@@ -270,7 +198,6 @@
       box-shadow: 0 0 24px rgba(232, 195, 92, 0.28);
     }
 
-    /* Floating Audio Status Bar */
     #floating-audio-bar {
       position: fixed;
       bottom: 16px;
@@ -291,9 +218,6 @@
 </head>
 <body class="overflow-hidden">
 
-  <!-- =========================================================
-       STANDALONE, GUARANTEED CURTAIN OPENER (TOP OF BODY)
-  ========================================================== -->
   <script>
     window.__curtainOpened = false;
     window.HERO_TEXT = 'सीता राम मऊ! हैप्पी न्यू ईयर। बजरंगबली का आशीर्वाद आपके साथ हमेशा बना रहे।';
@@ -326,15 +250,11 @@
     };
   </script>
 
-  <!-- Ambient Falling Marigold & Rose Petals Canvas -->
   <canvas id="petals-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
 
-  <!-- =========================================================
-       MAIN APP CONTENT (ALWAYS RENDERED & VISIBLE BEHIND CURTAIN)
-  ========================================================== -->
   <main id="app-content" class="relative z-10 min-h-screen w-full opacity-100 block pb-28">
 
-    <!-- 2. HERO SECTION -->
+    <!-- HERO SECTION -->
     <section class="relative max-w-2xl mx-auto px-4 pt-12 pb-12 text-center">
       <p class="font-accent text-xs sm:text-sm tracking-[0.28em] uppercase text-[#e8c35c] mb-3">
         SHRI RAM DOOT &bull; JAI BAJRANGBALI
@@ -344,7 +264,6 @@
         Sita Ram Maauu,<br />Happy New Year!
       </h1>
 
-      <!-- Ornate Golden Temple Arch & Seated Lord Hanuman SVG -->
       <div id="hero-hanuman-wrap" class="relative mx-auto mt-6 w-full max-w-[360px] transition-all duration-300">
         <svg viewBox="0 0 380 410" class="w-full h-auto drop-shadow-[0_18px_40px_rgba(0,0,0,0.65)]" role="img" aria-label="Seated smiling Lord Hanuman inside an ornate golden temple arch">
           <defs>
@@ -368,10 +287,8 @@
             </linearGradient>
           </defs>
 
-          <!-- Warm Aura Glow -->
           <circle cx="190" cy="215" r="145" fill="url(#auraGlow)" />
 
-          <!-- Rotating Prabhavali Mandala Aura -->
           <g class="mandala-spin" style="transform-origin: 190px 210px;">
             <circle cx="190" cy="210" r="112" fill="none" stroke="#e8c35c" stroke-width="1" stroke-dasharray="4 6" opacity="0.6" />
             <circle cx="190" cy="210" r="96" fill="none" stroke="#e8c35c" stroke-width="1.2" opacity="0.45" />
@@ -379,11 +296,9 @@
               fill="none" stroke="#e8c35c" stroke-width="1.1" opacity="0.42" />
           </g>
 
-          <!-- Outer Temple Arch -->
           <path d="M44 378 L44 196 C44 102 108 56 190 56 C272 56 336 102 336 196 L336 378" fill="none" stroke="url(#archGold)" stroke-width="10" stroke-linecap="round" />
           <path d="M62 378 L62 198 C62 118 116 74 190 74 C264 74 318 118 318 198 L318 378" fill="none" stroke="#e8c35c" stroke-width="1.8" opacity="0.65" />
 
-          <!-- Arch Pillars -->
           <rect x="30" y="218" width="28" height="162" rx="4" fill="url(#archGold)" />
           <rect x="322" y="218" width="28" height="162" rx="4" fill="url(#archGold)" />
           <rect x="24" y="255" width="40" height="6" rx="2" fill="#f7dc7e" />
@@ -393,11 +308,9 @@
           <rect x="316" y="305" width="40" height="6" rx="2" fill="#f7dc7e" />
           <rect x="316" y="355" width="40" height="6" rx="2" fill="#f7dc7e" />
 
-          <!-- Arch Top Finial / Kalash -->
           <polygon points="190,14 162,62 218,62" fill="url(#archGold)" stroke="#f7dc7e" stroke-width="1.5" />
           <circle cx="190" cy="14" r="6" fill="#ffd23f" />
 
-          <!-- Hanging Side Bells -->
           <g fill="url(#archGold)">
             <line x1="94" y1="106" x2="94" y2="146" stroke="#e8c35c" stroke-width="2" />
             <path d="M84 156 Q94 140 104 156 Z" />
@@ -407,36 +320,29 @@
             <circle cx="286" cy="158" r="2.5" fill="#fff2ba" />
           </g>
 
-          <!-- Tail -->
           <path d="M236 334 C298 334 314 274 288 244 C272 226 254 240 264 256" fill="none" stroke="url(#skinSaffron)" stroke-width="10" stroke-linecap="round" />
 
-          <!-- Golden Gada (Mace) in Left Hand -->
           <g transform="translate(260,165) rotate(12)">
             <rect x="-4" y="20" width="8" height="145" rx="4" fill="url(#archGold)" />
             <circle cx="0" cy="18" r="24" fill="url(#archGold)" stroke="#f7dc7e" stroke-width="2" />
             <circle cx="0" cy="18" r="6" fill="#b31217" />
           </g>
 
-          <!-- Lotus / Peeth Base -->
           <ellipse cx="190" cy="364" rx="88" ry="12" fill="url(#archGold)" />
           <ellipse cx="190" cy="356" rx="80" ry="10" fill="#e891a2" opacity="0.85" />
 
-          <!-- Dhoti (Lower Garment) -->
           <path d="M138 292 L242 292 L254 358 L126 358 Z" fill="url(#dhotiGold)" stroke="#9e6200" stroke-width="1.8" />
           <path d="M174 292 L206 292 L190 356 Z" fill="#b31217" opacity="0.85" />
           <rect x="134" y="286" width="112" height="12" rx="5" fill="url(#archGold)" />
           <circle cx="190" cy="292" r="7" fill="#b31217" stroke="#f7dc7e" stroke-width="1.5" />
 
-          <!-- Torso & Sacred Thread (Janeu) -->
           <path d="M142 216 Q190 202 238 216 L242 288 L138 288 Z" fill="url(#skinSaffron)" />
           <line x1="150" y1="214" x2="230" y2="288" stroke="#fff4df" stroke-width="2.5" opacity="0.9" />
 
-          <!-- Marigold & Red Bead Mala -->
           <path d="M150 220 Q190 302 230 220" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 13" />
           <path d="M150 220 Q190 302 230 220" fill="none" stroke="#e63946" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 26" stroke-dashoffset="7" />
           <circle cx="190" cy="264" r="9" fill="#b31217" stroke="#f7dc7e" stroke-width="2" />
 
-          <!-- Right Arm Raised in Abhay Mudra (Blessing) -->
           <path d="M142 224 C118 240 108 260 112 246" fill="none" stroke="url(#skinSaffron)" stroke-width="22" stroke-linecap="round" />
           <g transform="translate(104, 212)">
             <ellipse cx="0" cy="0" rx="16" ry="22" fill="url(#skinSaffron)" stroke="#f7dc7e" stroke-width="1" />
@@ -444,32 +350,25 @@
             <circle cx="0" cy="0" r="28" fill="none" stroke="#f7dc7e" stroke-width="1.5" opacity="0.5" />
           </g>
 
-          <!-- Left Arm Holding Gada -->
           <path d="M238 224 C258 240 264 260 256 272" fill="none" stroke="url(#skinSaffron)" stroke-width="22" stroke-linecap="round" />
           <circle cx="264" cy="242" r="12" fill="url(#skinSaffron)" />
 
-          <!-- Ears & Earrings -->
           <circle cx="144" cy="186" r="10" fill="url(#skinSaffron)" />
           <circle cx="236" cy="186" r="10" fill="url(#skinSaffron)" />
           <circle cx="144" cy="196" r="6" fill="url(#archGold)" />
           <circle cx="236" cy="196" r="6" fill="url(#archGold)" />
 
-          <!-- Face / Head -->
           <circle cx="190" cy="184" r="44" fill="url(#skinSaffron)" />
           <ellipse cx="190" cy="196" rx="30" ry="24" fill="#ffe1c4" />
-          <!-- Tilak -->
           <path d="M182 152 L182 174 M198 152 L198 174 M186 154 L190 176 L194 154" fill="none" stroke="#fff4df" stroke-width="2.5" stroke-linecap="round" />
           <circle cx="190" cy="166" r="3" fill="#b31217" />
-          <!-- Eyes -->
           <ellipse cx="174" cy="180" rx="6" ry="4.5" fill="#fff" />
           <ellipse cx="206" cy="180" rx="6" ry="4.5" fill="#fff" />
           <circle cx="174" cy="180" r="2.6" fill="#1e0608" />
           <circle cx="206" cy="180" r="2.6" fill="#1e0608" />
-          <!-- Nose & Gentle Smile -->
           <ellipse cx="190" cy="192" rx="6" ry="4" fill="#5b1e0a" />
           <path d="M174 202 Q190 214 206 202" fill="none" stroke="#5b1e0a" stroke-width="2.6" stroke-linecap="round" />
 
-          <!-- Golden Mukut (Crown) -->
           <path d="M150 156 L160 124 L178 138 L190 108 L202 138 L220 124 L230 156 Z" fill="url(#archGold)" stroke="#f7dc7e" stroke-width="1.5" />
           <circle cx="190" cy="138" r="5.5" fill="#b31217" stroke="#fff2ba" stroke-width="1.2" />
           <circle cx="168" cy="146" r="3" fill="#2a9d8f" />
@@ -477,7 +376,6 @@
         </svg>
       </div>
 
-      <!-- 3 Glowing Flickering Clay Diyas -->
       <div class="flex items-center justify-center gap-8 sm:gap-12 mt-2 mb-6" aria-hidden="true">
         <svg width="56" height="54" viewBox="0 0 56 54">
           <ellipse cx="28" cy="22" rx="16" ry="18" fill="#ff9f1c" opacity="0.24" />
@@ -499,12 +397,10 @@
         </svg>
       </div>
 
-      <!-- Devotional Blessing Text -->
       <p class="text-sm sm:text-base text-[#f5e6cf]/90 max-w-lg mx-auto leading-relaxed mb-7">
         Bajrangbali ka ashirvaad aapke ghar, mann aur har naye kadam par bana rahe. Sankat kate, shakti badhe, bhakti khile.
       </p>
 
-      <!-- Side-by-side Action Buttons -->
       <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
         <button type="button" onclick="replayHeroBlessing()" class="btn-gold rounded-xl px-6 py-3 text-sm font-semibold flex items-center gap-2 cursor-pointer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
@@ -516,7 +412,6 @@
         </button>
       </div>
 
-      <!-- Glowing Crimson Banner Card -->
       <a href="#sanctuary" class="cta-banner rounded-2xl p-5 flex items-center gap-4 text-left max-w-md mx-auto">
         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#f3d573] to-[#c99a2e] text-[#210608] flex items-center justify-center shrink-0 shadow-lg">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"></path><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"></path><path d="m2 15 6 6"></path><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"></path></svg>
@@ -528,7 +423,7 @@
       </a>
     </section>
 
-    <!-- 3. FOUR ASHIRVAAD CARDS ("Naye saal ke chaar ashirvaad") -->
+    <!-- FOUR ASHIRVAAD CARDS -->
     <section class="max-w-2xl mx-auto px-4 py-10">
       <p class="font-accent text-xs tracking-[0.28em] uppercase text-[#e8c35c] mb-2">
         HANUMAN JI KE GUN
@@ -538,7 +433,6 @@
       </h2>
 
       <div class="space-y-5">
-        <!-- Card 1: Sankat Mochan -->
         <article class="devotional-card relative rounded-2xl p-6 overflow-hidden">
           <span class="font-devanagari pointer-events-none select-none absolute -top-2 right-4 text-5xl font-bold text-[#e8c35c]/[0.07]">संकट मोचन</span>
           <p class="font-accent text-[11px] tracking-[0.22em] uppercase text-[#e8c35c] mb-1">REMOVER OF OBSTACLES</p>
@@ -551,7 +445,6 @@
           </blockquote>
         </article>
 
-        <!-- Card 2: Atulya Shakti -->
         <article class="devotional-card relative rounded-2xl p-6 overflow-hidden">
           <span class="font-devanagari pointer-events-none select-none absolute -top-2 right-4 text-5xl font-bold text-[#e8c35c]/[0.07]">अतुलित बल</span>
           <p class="font-accent text-[11px] tracking-[0.22em] uppercase text-[#e8c35c] mb-1">INCOMPARABLE INNER STRENGTH</p>
@@ -564,7 +457,6 @@
           </blockquote>
         </article>
 
-        <!-- Card 3: Ram Bhakti -->
         <article class="devotional-card relative rounded-2xl p-6 overflow-hidden">
           <span class="font-devanagari pointer-events-none select-none absolute -top-2 right-4 text-5xl font-bold text-[#e8c35c]/[0.07]">राम भक्ति</span>
           <p class="font-accent text-[11px] tracking-[0.22em] uppercase text-[#e8c35c] mb-1">PURE DEVOTION</p>
@@ -577,7 +469,6 @@
           </blockquote>
         </article>
 
-        <!-- Card 4: Man Ki Shanti -->
         <article class="devotional-card relative rounded-2xl p-6 overflow-hidden">
           <span class="font-devanagari pointer-events-none select-none absolute -top-2 right-4 text-5xl font-bold text-[#e8c35c]/[0.07]">मन की शांति</span>
           <p class="font-accent text-[11px] tracking-[0.22em] uppercase text-[#e8c35c] mb-1">PEACE OF MIND</p>
@@ -592,7 +483,7 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE SANCTUARY: "Hanuman Ji se baat karo" -->
+    <!-- INTERACTIVE SANCTUARY -->
     <section id="sanctuary" class="max-w-2xl mx-auto px-4 pt-10 pb-8">
       <p class="font-accent text-xs tracking-[0.28em] uppercase text-[#e8c35c] mb-2">
         SANCTUARY
@@ -604,7 +495,6 @@
         Aaj mann kaisa hai? Ek bhaav chuniye — Bajrangbali ki seekh sunaai degi.
       </p>
 
-      <!-- 2x3 Grid of Emotion Cards -->
       <div class="grid grid-cols-2 gap-3.5 mb-6">
         <button type="button" data-emotion="anxiety" onclick="selectEmotion('anxiety', this)" class="emotion-card devotional-card rounded-2xl p-4 text-left cursor-pointer transition-all hover:border-[#e8c35c]">
           <div class="font-serif-title text-xl font-bold text-[#fff4df]">Chinta</div>
@@ -637,7 +527,6 @@
         </button>
       </div>
 
-      <!-- Dynamic AI Seekh Display Card -->
       <div class="devotional-card rounded-2xl p-5 sm:p-6 border-dashed border-[#8a6533]">
         <div id="seekh-meta" class="hidden flex items-center justify-between gap-2 mb-3">
           <span id="seekh-label" class="font-accent text-[11px] tracking-[0.2em] uppercase text-[#e8c35c]"></span>
@@ -661,7 +550,7 @@
       </div>
     </section>
 
-    <!-- 5. POLISHED "Apne mann ki baat" CHAT CARD -->
+    <!-- CHAT CARD -->
     <section class="max-w-2xl mx-auto px-4 pt-2 pb-8">
       <div class="devotional-card rounded-2xl p-5 sm:p-6">
         <div class="flex items-center gap-4 mb-4">
@@ -685,11 +574,9 @@
           </div>
         </div>
 
-        <!-- Scrollable Message History -->
         <div id="chat-thread" class="space-y-3 max-h-60 overflow-y-auto pr-1 mb-4 empty:hidden"></div>
 
-        <!-- Polished Full-Width Input Bar -->
-        <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2.5 w-full">
+        <form onsubmit="return handleChatSubmit(event);" class="flex items-center gap-2.5 w-full">
           <input
             id="chat-input"
             type="text"
@@ -709,7 +596,6 @@
       </div>
     </section>
 
-    <!-- Footer -->
     <footer class="text-center px-4 pt-4 pb-6">
       <p class="font-accent text-xs sm:text-sm tracking-[0.26em] text-[#e8c35c]/80">
         &#8214; Jai Shri Ram &bull; Jai Bajrangbali &#8214;
@@ -717,9 +603,7 @@
     </footer>
   </main>
 
-  <!-- =========================================================
-       6. FLOATING BOTTOM AUDIO STATUS PILL
-  ========================================================== -->
+  <!-- FLOATING AUDIO STATUS PILL -->
   <div id="floating-audio-bar" class="rounded-full px-4 py-2 flex items-center gap-3.5 text-xs sm:text-sm text-[#fff4df]">
     <div class="flex items-center gap-2 min-w-[116px]">
       <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -738,21 +622,17 @@
     </button>
   </div>
 
-  <!-- =========================================================
-       1. OPENING CRIMSON VELVET CURTAIN OVERLAY (ABOVE MAIN)
-  ========================================================== -->
+  <!-- CURTAIN OVERLAY -->
   <div id="curtain-overlay" class="fixed inset-0 z-50 flex" role="button" tabindex="0" onclick="window.openCurtain()" aria-label="Click to open crimson curtains">
     <div id="curtain-left" class="curtain-panel"></div>
     <div id="curtain-right" class="curtain-panel"></div>
 
-    <!-- Subtle glowing golden sparks -->
     <span class="spark" style="top: 64%; left: 10%; animation-delay: 0s;"></span>
     <span class="spark" style="top: 76%; left: 32%; animation-delay: 1.2s;"></span>
     <span class="spark" style="top: 76%; left: 38%; animation-delay: 2.1s;"></span>
     <span class="spark" style="top: 84%; left: 72%; animation-delay: 0.7s;"></span>
     <span class="spark" style="top: 52%; left: 88%; animation-delay: 1.8s;"></span>
 
-    <!-- Top Valance & Hanging Golden Spherical Tassels -->
     <div class="curtain-valance flex items-end justify-around px-2">
       <div class="tassel-drop mb-[-58px]"><svg width="26" height="62" viewBox="0 0 26 62"><line x1="13" y1="0" x2="13" y2="38" stroke="#e8c35c" stroke-width="2.5"/><circle cx="13" cy="46" r="9.5" fill="#e8c35c" stroke="#fff2ba" stroke-width="1.2"/></svg></div>
       <div class="tassel-drop mb-[-58px]" style="animation-delay: -0.7s;"><svg width="26" height="62" viewBox="0 0 26 62"><line x1="13" y1="0" x2="13" y2="38" stroke="#e8c35c" stroke-width="2.5"/><circle cx="13" cy="46" r="9.5" fill="#e8c35c" stroke="#fff2ba" stroke-width="1.2"/></svg></div>
@@ -762,10 +642,8 @@
       <div class="tassel-drop mb-[-58px] hidden sm:block" style="animation-delay: -3.2s;"><svg width="26" height="62" viewBox="0 0 26 62"><line x1="13" y1="0" x2="13" y2="38" stroke="#e8c35c" stroke-width="2.5"/><circle cx="13" cy="46" r="9.5" fill="#e8c35c" stroke="#fff2ba" stroke-width="1.2"/></svg></div>
     </div>
 
-    <!-- Bottom Gold Fringe Bar -->
     <div class="curtain-fringe"></div>
 
-    <!-- Center Circular Medallion -->
     <div id="curtain-cta">
       <p class="font-accent text-sm sm:text-base tracking-[0.34em] uppercase text-[#f3d573] mb-6 drop-shadow">
         JAI SHRI RAM
@@ -793,9 +671,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MAIN APP SCRIPT (WELCOME.MP3 + AI SEEKH + CHAT + PETALS)
-  ========================================================== -->
+  <!-- MAIN SCRIPT -->
   <script>
     var isMuted = false;
     var audioCtx = null;
@@ -811,23 +687,8 @@
     var currentSpokenText = HERO_TEXT;
     var seekhReqId = 0;
 
-    var emotionIndexMap = {
-      anxiety: 0,
-      sadness: 0,
-      loneliness: 0,
-      happiness: 0,
-      anger: 0,
-      fear: 0
-    };
-
-    var recentSeekhHistory = {
-      anxiety: [],
-      sadness: [],
-      loneliness: [],
-      happiness: [],
-      anger: [],
-      fear: []
-    };
+    var emotionIndexMap = { anxiety: 0, sadness: 0, loneliness: 0, happiness: 0, anger: 0, fear: 0 };
+    var recentSeekhHistory = { anxiety: [], sadness: [], loneliness: [], happiness: [], anger: [], fear: [] };
 
     var EMOTION_SEEKH = {
       anxiety: {
@@ -880,9 +741,6 @@
       }
     };
 
-    /* ----------------------------------------------------
-       WEB AUDIO API: TEMPLE BELL (GHANTI)
-    ----------------------------------------------------- */
     window.playTempleBell = function (withDrone) {
       if (isMuted) return;
       try {
@@ -925,9 +783,6 @@
       } catch (e) {}
     };
 
-    /* ----------------------------------------------------
-       UNIFIED LOCKED CALM MALE VOICE ENGINE
-    ----------------------------------------------------- */
     function normalizeForTts(text) {
       return String(text || '')
         .replace(/[*_`~#>]+/g, '')
@@ -951,20 +806,12 @@
 
     function stopSpeech() {
       speakReqId++;
-      if (fallbackTimer) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
       if (activeAudioEl) {
-        try {
-          activeAudioEl.pause();
-          activeAudioEl.currentTime = 0;
-        } catch (e) {}
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
         activeAudioEl = null;
       }
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
       setStatus(isMuted ? 'Muted' : 'Audio Ready', isMuted ? 'bg-red-400' : 'bg-emerald-400', null);
     }
 
@@ -979,9 +826,7 @@
       var dataSize = pcm16.length * 2;
       var buffer = new ArrayBuffer(44 + dataSize);
       var view = new DataView(buffer);
-      function writeStr(off, s) {
-        for (var i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
-      }
+      function writeStr(off, s) { for (var i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); }
       writeStr(0, 'RIFF');
       view.setUint32(4, 36 + dataSize, true);
       writeStr(8, 'WAVE');
@@ -1005,23 +850,14 @@
         if (!('speechSynthesis' in window)) return null;
         var voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return null;
-
         var femaleBlacklist = /(female|zira|heera|kalpana|priya|swara|neerja|lekha|veena|samantha|victoria|karen|tessa|fiona)/i;
         var malePreferred = /(rishi|prabhat|madhur|mohan|david|daniel|male)/i;
-
         var nonFemale = voices.filter(function (v) { return !femaleBlacklist.test(v.name || ''); });
         LOCKED_FALLBACK_VOICE =
-          nonFemale.find(function (v) {
-            var l = (v.lang || '').toLowerCase();
-            return (l === 'en-in' || l === 'hi-in') && malePreferred.test(v.name || '');
-          }) ||
-          nonFemale.find(function (v) {
-            var l = (v.lang || '').toLowerCase();
-            return l === 'en-in' || l === 'hi-in';
-          }) ||
+          nonFemale.find(function (v) { var l = (v.lang || '').toLowerCase(); return (l === 'en-in' || l === 'hi-in') && malePreferred.test(v.name || ''); }) ||
+          nonFemale.find(function (v) { var l = (v.lang || '').toLowerCase(); return l === 'en-in' || l === 'hi-in'; }) ||
           nonFemale.find(function (v) { return malePreferred.test(v.name || ''); }) ||
-          nonFemale[0] ||
-          voices[0] || null;
+          nonFemale[0] || voices[0] || null;
       } catch (e) {}
       return LOCKED_FALLBACK_VOICE;
     }
@@ -1029,10 +865,7 @@
     function speakBrowserFallback(text, target, reqId) {
       if (isMuted || reqId !== speakReqId) return;
       try {
-        if (!('speechSynthesis' in window)) {
-          setStatus('Audio Ready', 'bg-emerald-400', null);
-          return;
-        }
+        if (!('speechSynthesis' in window)) { setStatus('Audio Ready', 'bg-emerald-400', null); return; }
         window.speechSynthesis.cancel();
         fallbackTimer = setTimeout(function () {
           if (isMuted || reqId !== speakReqId) return;
@@ -1049,24 +882,15 @@
             utter.onerror = function () { if (reqId === speakReqId) setStatus('Audio Ready', 'bg-emerald-400', null); };
             window.speechSynthesis.resume();
             window.speechSynthesis.speak(utter);
-          } catch (e) {
-            setStatus('Audio Ready', 'bg-emerald-400', null);
-          }
-        }, 120);
-      } catch (e) {
-        setStatus('Audio Ready', 'bg-emerald-400', null);
-      }
+          } catch (e) { setStatus('Audio Ready', 'bg-emerald-400', null); }
+        }, 100);
+      } catch (e) { setStatus('Audio Ready', 'bg-emerald-400', null); }
     }
 
-    /* ----------------------------------------------------
-       PERSONAL WELCOME.MP3 PLAYER (FALLS BACK TO AI TTS)
-    ----------------------------------------------------- */
+    /* PERSONAL WELCOME.MP3 */
     window.playWelcomeMp3 = function () {
       currentSpokenText = normalizeForTts(HERO_TEXT);
-      if (isMuted) {
-        setStatus('Muted', 'bg-red-400', null);
-        return;
-      }
+      if (isMuted) { setStatus('Muted', 'bg-red-400', null); return; }
       stopSpeech();
       var reqId = speakReqId;
       setStatus('Playing Welcome...', 'bg-amber-400', 'hero');
@@ -1074,25 +898,17 @@
       var audio = new Audio('welcome.mp3');
       activeAudioEl = audio;
       audio.onended = function () {
-        if (reqId === speakReqId) {
-          activeAudioEl = null;
-          setStatus('Audio Ready', 'bg-emerald-400', null);
-        }
+        if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); }
       };
       audio.onerror = function () {
-        if (reqId === speakReqId) {
-          activeAudioEl = null;
-          window.speakText(HERO_TEXT, 'hero');
-        }
+        if (reqId === speakReqId) { activeAudioEl = null; speakBrowserFallback(HERO_TEXT, 'hero', reqId); }
       };
       audio.play().catch(function () {
-        if (reqId === speakReqId) {
-          activeAudioEl = null;
-          window.speakText(HERO_TEXT, 'hero');
-        }
+        if (reqId === speakReqId) { activeAudioEl = null; setStatus('Ready — Replay dabayein', 'bg-emerald-400', null); }
       });
     };
 
+    /* FAST GEMINI TTS (3.5s TIMEOUT) */
     async function fetchGeminiTts(text) {
       var clean = normalizeForTts(text);
       if (!clean) return null;
@@ -1107,15 +923,16 @@
         model: 'gemini-2.5-flash-preview-tts'
       };
 
+      var controller = new AbortController();
+      var tid = setTimeout(function () { controller.abort(); }, 3500);
       try {
         var res = await fetch('/api/gemini', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: 'gemini-2.5-flash-preview-tts',
-            payload: payload
-          })
+          body: JSON.stringify({ model: 'gemini-2.5-flash-preview-tts', payload: payload }),
+          signal: controller.signal
         });
+        clearTimeout(tid);
         if (!res.ok) return null;
         var json = await res.json();
         var part = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0];
@@ -1129,7 +946,7 @@
           AUDIO_CACHE.set(clean, audioUrl);
           return audioUrl;
         }
-      } catch (e) {}
+      } catch (e) { clearTimeout(tid); }
       return null;
     }
 
@@ -1137,10 +954,7 @@
       var clean = normalizeForTts(text);
       if (!clean) return;
       currentSpokenText = clean;
-      if (isMuted) {
-        setStatus('Muted', 'bg-red-400', null);
-        return;
-      }
+      if (isMuted) { setStatus('Muted', 'bg-red-400', null); return; }
       stopSpeech();
       var reqId = speakReqId;
 
@@ -1151,33 +965,33 @@
 
       setStatus('Preparing voice...', 'bg-amber-300', target);
       try {
-        var audioUrl = await fetchGeminiTts(clean);
-        if (isMuted || reqId !== speakReqId) return;
-        if (audioUrl) {
-          setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
-          return;
-        }
+        await fetchGeminiTts(clean);
       } catch (e) {}
-
-      setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
+      if (reqId === speakReqId && !isMuted) {
+        setStatus('Ready — Replay dabayein', 'bg-emerald-400', null);
+      }
     };
-      setStatus('Preparing voice...', 'bg-amber-300', target);
-      try {
-        var audioUrl = await fetchGeminiTts(clean);
-        if (isMuted || reqId !== speakReqId) return;
-        if (audioUrl) {
-          var audio = new Audio(audioUrl);
-          activeAudioEl = audio;
-          audio.onplay = function () { if (reqId === speakReqId) setStatus('Speaking...', 'bg-amber-400', target); };
-          audio.onended = function () { if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); } };
-          audio.onerror = function () { if (reqId === speakReqId) { activeAudioEl = null; speakBrowserFallback(clean, target, reqId); } };
-          await audio.play();
-          return;
-        }
-      } catch (e) {}
 
+    async function playNow(text, target) {
+      var clean = normalizeForTts(text);
+      if (!clean) return;
+      if (isMuted) toggleMute();
+      stopSpeech();
+      var reqId = speakReqId;
+
+      if (AUDIO_CACHE.has(clean)) {
+        setStatus('Speaking...', 'bg-amber-400', target);
+        try {
+          var cachedAudio = new Audio(AUDIO_CACHE.get(clean));
+          activeAudioEl = cachedAudio;
+          cachedAudio.onended = function () { if (reqId === speakReqId) { activeAudioEl = null; setStatus('Audio Ready', 'bg-emerald-400', null); } };
+          cachedAudio.onerror = function () { if (reqId === speakReqId) { activeAudioEl = null; speakBrowserFallback(clean, target, reqId); } };
+          await cachedAudio.play();
+          return;
+        } catch (e) {}
+      }
       speakBrowserFallback(clean, target, reqId);
-    };
+    }
 
     function replayHeroBlessing() {
       if (isMuted) toggleMute();
@@ -1186,18 +1000,16 @@
     }
 
     function replaySeekh() {
-      if (isMuted) toggleMute();
       playTempleBell(false);
-      window.speakText(currentSpokenText, 'sanctuary');
+      playNow(currentSpokenText, 'sanctuary');
     }
 
     function replayCurrent() {
-      if (isMuted) toggleMute();
       playTempleBell(false);
       if (currentSpokenText === normalizeForTts(HERO_TEXT)) {
         window.playWelcomeMp3();
       } else {
-        window.speakText(currentSpokenText, 'sanctuary');
+        playNow(currentSpokenText, 'sanctuary');
       }
     }
 
@@ -1213,47 +1025,33 @@
       setStatus(isMuted ? 'Muted' : 'Audio Ready', isMuted ? 'bg-red-400' : 'bg-emerald-400', null);
     }
 
-    /* ----------------------------------------------------
-       DYNAMIC AI-GENERATED SEEKH (UNLIMITED FRESH TEACHINGS)
-    ----------------------------------------------------- */
+    /* FAST AI SEEKH (3s TIMEOUT + INSTANT FALLBACK) */
     async function fetchAiSeekh(key, labelText) {
       var history = recentSeekhHistory[key] || [];
-      var avoidClause = history.length > 0
-        ? ' Avoid repeating these previously shared teachings: ' + history.slice(-6).join(' | ')
-        : '';
-
-      var models = ['gemini-2.5-flash-preview-09-2025', 'gemini-2.0-flash'];
+      var avoidClause = history.length > 0 ? ' Avoid repeating: ' + history.slice(-4).join(' | ') : '';
       var payload = {
-        contents: [{
-          parts: [{
-            text: 'The devotee is feeling: ' + labelText + '. Give one completely fresh, timeless, deeply comforting, practical 2 to 3 sentence teaching (seekh) in natural everyday Hinglish directly in Lord Hanuman\'s calm, wise, loving voice. Do not mention any year or New Year.' + avoidClause
-          }]
-        }],
-        systemInstruction: {
-          parts: [{
-            text: 'You are Lord Hanuman speaking directly to a devotee in warm, calm, timeless, natural Hinglish (Hindi written in English script). Give practical everyday wisdom and courage. Never mention 2027 or New Year unless the user brings it up. Do not use markdown, bullets, asterisks, emojis, or quotes. Keep it to 2-3 heartfelt sentences.'
-          }]
-        }
+        contents: [{ parts: [{ text: 'Devotee feels: ' + labelText + '. Give 1 fresh, calm, comforting 2-sentence Hinglish seekh as Lord Hanuman. No year/New Year.' + avoidClause }] }],
+        systemInstruction: { parts: [{ text: 'You are Lord Hanuman speaking in warm everyday Hinglish. No markdown, asterisks, or emojis.' }] }
       };
 
-      for (var i = 0; i < models.length; i++) {
-        try {
-          var res = await fetch('/api/gemini', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model: models[i],
-              payload: payload
-            })
-          });
-          if (!res.ok) continue;
+      var controller = new AbortController();
+      var tid = setTimeout(function () { controller.abort(); }, 3000);
+      try {
+        var res = await fetch('/api/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'gemini-2.0-flash', payload: payload }),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (res.ok) {
           var json = await res.json();
           var text = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
           if (text && text.trim()) {
             return { text: text.trim().replace(/\*/g, '').replace(/^["“]|["”]$/g, ''), isAi: true };
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) { clearTimeout(tid); }
 
       var data = EMOTION_SEEKH[key];
       var idx = emotionIndexMap[key] || 0;
@@ -1283,12 +1081,7 @@
       if (actions) actions.classList.remove('hidden');
       if (label) label.textContent = data.label;
       if (counter) counter.textContent = 'AI Seekh';
-
-      if (textEl) {
-        textEl.style.opacity = '0.7';
-        textEl.textContent = 'Hanuman Ji nayi seekh de rahe hain...';
-      }
-      setStatus('Preparing voice...', 'bg-amber-300', 'sanctuary');
+      if (textEl) { textEl.style.opacity = '0.7'; textEl.textContent = 'Hanuman Ji nayi seekh de rahe hain...'; }
 
       var result = await fetchAiSeekh(key, data.label);
       if (mySeekhReq !== seekhReqId) return;
@@ -1296,19 +1089,14 @@
       var seekh = result.text;
       if (!recentSeekhHistory[key]) recentSeekhHistory[key] = [];
       recentSeekhHistory[key].push(seekh);
-      if (recentSeekhHistory[key].length > 8) recentSeekhHistory[key].shift();
+      if (recentSeekhHistory[key].length > 6) recentSeekhHistory[key].shift();
 
       if (counter) counter.textContent = result.isAi ? 'AI Seekh' : 'Nayi Seekh';
-
       if (textEl) {
         textEl.style.opacity = '0';
-        setTimeout(function () {
-          textEl.textContent = '“' + seekh + '”';
-          textEl.style.opacity = '1';
-        }, 120);
+        setTimeout(function () { textEl.textContent = '“' + seekh + '”'; textEl.style.opacity = '1'; }, 100);
       }
 
-      if (isMuted) toggleMute();
       playTempleBell(false);
       window.speakText(seekh, 'sanctuary');
     }
@@ -1319,30 +1107,22 @@
       selectEmotion(key, btn);
     }
 
-    /* ----------------------------------------------------
-       "Apne mann ki baat" GEMINI AI CHAT + CONTEXT FALLBACK
-    ----------------------------------------------------- */
+    /* CHAT + QUICK REPLY */
     var lastFallbackReply = '';
     var fallbackCategoryIndex = {};
-
     var GENERAL_FALLBACK_REPLIES = [
       'Tumhari baat dil tak pahunchi. Jo bhi chal raha hai, dhairya rakho — sahi waqt par har rasta khud saaf ho jaata hai. Jai Shri Ram!',
       'Main hamesha tumhari sunne ke liye yahan hoon. Bas apne karm imaandari se karte raho aur baki sab Ram par chhod do.',
       'Man ko halka rakho mere bhakt. Har chhota kadam jo tum sachchai se uthate ho, tumhe shanti aur safalta ki taraf le jaata hai.',
       'Jab bhi kuch bhaari lage, ek gehri saans lo aur apni taqat ko yaad karo. Bajrangbali ka ashirvaad hamesha tumhare saath hai.',
-      'Har sawaal ka jawaab turant nahi milta, par vishwas banaye rakho toh samay sab kuch suljha deta hai. Sita Ram!',
-      'Apne dil ki sachaai aur himmat kabhi mat khona. Tumhare andar bahut shakti hai — bas bharosa rakhkar aage badho.',
-      'Koi bhi paristhiti sthayi nahi hoti. Shant man se socho aur aage badho, main har mod par tumhare saath khada hoon.'
+      'Har sawaal ka jawaab turant nahi milta, par vishwas banaye rakho toh samay sab kuch suljha deta hai. Sita Ram!'
     ];
 
     function pickRotatingReply(key, list) {
       if (!list || list.length === 0) return '';
       var idx = fallbackCategoryIndex[key] || 0;
       var chosen = list[idx % list.length];
-      if (chosen === lastFallbackReply && list.length > 1) {
-        idx = (idx + 1) % list.length;
-        chosen = list[idx];
-      }
+      if (chosen === lastFallbackReply && list.length > 1) { idx = (idx + 1) % list.length; chosen = list[idx]; }
       fallbackCategoryIndex[key] = (idx + 1) % list.length;
       lastFallbackReply = chosen;
       return chosen;
@@ -1350,112 +1130,42 @@
 
     function getSmartFallbackReply(msg) {
       var m = String(msg || '').toLowerCase().trim();
-
-      if (/(^|\b)(hello|hi|hey|namaste|pranam|kaise ho|kaise hain|kya haal|sita ram|jai shri ram|jai shree ram|ram ram|hare ram|good morning|good evening|good night)(\b|$)/.test(m)) {
-        return pickRotatingReply('greeting', [
-          'Sita Ram mere bhakt! Main bilkul theek hoon aur Ram ki kripa se anandit hoon. Batao, aaj tumhara din kaisa ja raha hai aur man mein kya hai?',
-          'Jai Shri Ram! Tumhe dekhkar bahut khushi hui. Kaho, aaj kaisa mehsoos kar rahe ho — sab kusal mangal hai na?',
-          'Pranam aur Sita Ram! Main hamesha tumhare saath hoon. Batao, aaj dil ki kaun si baat baantna chahte ho?'
-        ]);
-      }
-
-      if (/(thank|thanks|shukriya|dhanyawad|dhanyavaad|aabhar|love you|pyaar hai)/.test(m)) {
-        return pickRotatingReply('gratitude', [
-          'Khush raho mere bhakt! Sab Ram ki kripa hai. Hamesha vinamra, saahas aur prem ke saath aage badho. Jai Shri Ram!',
-          'Tumhara yeh sneh aur shraddha hi sabse badi pooja hai. Bajrangbali ka ashirvaad hamesha tum par bana rahe.',
-          'Dhanyavaad ki zaroorat nahi, main toh hamesha tumhare saath hoon. Muskurate raho aur achhe karm karte raho!'
-        ]);
-      }
-
-      if (/(stress|tension|anxiety|chinta|pareshan|overthink|ghabrahat|bechain|restless)/.test(m)) {
-        return pickRotatingReply('anxiety', [
-          'Chinta karne se hal nahi milta mere bhakt, gehri saans lo. Jo tumhare bas mein hai woh imaandari se karo, baki bojh mujh par chhod do.',
-          'Jab dimaag mein bahut saare vichar chalein, toh ek pal rukkar teen baar Sita Ram kaho. Man shaant hoga toh rasta khud dikhega.',
-          'Kal ki chinta aaj ki shanti mat cheen ne do. Bas is pal par dhyaan do, main tumhare saath hoon.'
-        ]);
-      }
-
-      if (/(sad|udaas|udaasi|depress|rona|ro raha|ro rahi|bura lag|dil bhari|dukhi|toot|hurt|hopeless|nirash)/.test(m)) {
-        return pickRotatingReply('sadness', [
-          'Aaj agar man bhaari hai toh apne aap par daya karo. Andhera kitna bhi gehra ho, subah zaroor hoti hai — yeh pal bhi guzar jayega.',
-          'Tumhe akele yeh dard uthane ki zaroorat nahi hai. Apna dil halka karo, kal phir nayi umeed aur muskaan tumhara intezaar kar rahi hai.',
-          'Jaise maine mushkil waqt mein bhi aasha nahi chhodi, waise hi tum bhi mat haaro. Tumhari kahani ka sabse sundar hissa abhi baaki hai.'
-        ]);
-      }
-
-      if (/(akela|akelapan|lonely|alone|koi nahi hai|koi nahi|miss kar|missing|tanha)/.test(m)) {
-        return pickRotatingReply('loneliness', [
-          'Tum kabhi akele nahi ho mere bhakt. Jahan saccha man aur Ram ka naam hai, wahan mera vaas hai. Main hamesha tumhare saath hoon.',
-          'Akelepan ko kamzori nahi, khud se milne ka mauka samjho. Jab koi saath na ho, tab bhi Bajrangbali tumhe sambhal rahe hain.',
-          'Bheed se zyada zaroori man ki sachaai hoti hai. Apne dil ki baat Ram se kaho — tumhe kabhi akelapan mehsoos nahi hoga.'
-        ]);
-      }
-
-      if (/(gussa|krodh|angry|anger|irritat|frustrat|chid|naraz|jhagda)/.test(m)) {
-        return pickRotatingReply('anger', [
-          'Gussa aag ki tarah hai jo pehle khud ko jalata hai. Teen gehri saansein lo aur ek pal ruk jao — shanti mein hi asli taqat hai.',
-          'Asli veer woh nahi jo gusse mein bole, asli veer woh hai jo krodh ke samay bhi shaant rehkar sahi faisla le.',
-          'Thoda paani piyo aur man ko thanda karo. Har baat ka turant jawaab dena zaroori nahi hota, shanti se badi jeet koi nahi.'
-        ]);
-      }
-
-      if (/(darr|dar lag|fear|scared|confus|uljhan|samajh nahi|kya karu|kya karoon|doubt)/.test(m)) {
-        return pickRotatingReply('fear', [
-          'Darr sirf tab tak bada lagta hai jab tak tum uska saamna nahi karte. Himmat karke pehla kadam uthao — Sankat Mochan tumhari raksha karenge.',
-          'Agar rasta saaf nahi dikh raha, toh jaldbazi mat karo. Shaant man se socho aur apne dil ki sacchi awaaz par bharosa rakho.',
-          'Tumhare andar apratim sahas chhupa hai. Jaise maine samundar paar kiya tha, waise hi tum bhi is uljhan ko paar kar loge.'
-        ]);
-      }
-
-      if (/(khush|khushi|happy|happiness|accha lag|achha lag|great|awesome|achiev|jeet|pass ho|success|mazaa|mast)/.test(m)) {
-        return pickRotatingReply('happiness', [
-          'Bahut shubh mere bhakt! Yeh khushi dekhkar man prasann ho gaya. Ise sabke saath baanto aur Ram ka dhanyavaad kaho.',
-          'Shaabaash! Aisi hi sakaratmak urja aur vinamrata banaye rakho. Yeh muskaan tumhare jeevan ko hamesha roshan rakhe.',
-          'Khushi baantne se dugni ho jaati hai. Is sundar pal ko dil se jee lo — Ram ki kripa sada bani rahe!'
-        ]);
-      }
-
-      if (/(exam|padhai|study|result|test|marks|college|school|job|naukri|work|office|boss|career|interview|paisa|paise|money|future|bhavishya)/.test(m)) {
-        return pickRotatingReply('career', [
-          'Mehnat aur imaandari se apna best do, parinaam ka stress mat lo. Sahi samay par sahi darwaza zaroor khulega — Jai Bajrangbali!',
-          'Apni kabiliyat par bharosa rakho. Ek-ek kadam aage badhate raho, dhairya aur lagan se koi bhi manzil door nahi.',
-          'Bhavishya ki chinta chhodkar aaj ki padhai ya kaam par poora dhyaan do. Sachi mehnat kabhi bekaar nahi jaati!'
-        ]);
-      }
-
-      if (/(love|pyar|pyaar|relationship|breakup|heartbreak|dil toot|dhoka|dost|friend|family|parivar|maa|papa|mummy|ghar)/.test(m)) {
-        return pickRotatingReply('relationship', [
-          'Rishton mein prem, samman aur dhairya sabse zaroori hain. Agar dil dukha ho, toh khud ko waqt do aur khud se bhi prem karo.',
-          'Jo rishte sachaai aur vishwas par tike hon, woh waqt ke saath aur mazboot hote hain. Shaant man se baat karo aur bharosa rakho.',
-          'Apno ka khayal rakho aur apne dil ko bhi sambhalo. Prem aur karuna hi sabse bada dharm hai — Jai Shri Ram!'
-        ]);
-      }
-
+      if (/(^|\b)(hello|hi|hey|namaste|pranam|kaise ho|kaise hain|kya haal|sita ram|jai shri ram|ram ram)(\b|$)/.test(m))
+        return pickRotatingReply('greeting', ['Sita Ram mere bhakt! Main bilkul theek hoon. Batao, aaj tumhara din kaisa ja raha hai?', 'Jai Shri Ram! Tumhe dekhkar khushi hui. Kaho, aaj man mein kya hai?']);
+      if (/(thank|thanks|shukriya|dhanyawad|love you)/.test(m))
+        return pickRotatingReply('gratitude', ['Khush raho mere bhakt! Sab Ram ki kripa hai. Hamesha muskurate raho!', 'Dhanyavaad ki zaroorat nahi, main hamesha tumhare saath hoon. Jai Shri Ram!']);
+      if (/(stress|tension|anxiety|chinta|pareshan|overthink|ghabrahat)/.test(m))
+        return pickRotatingReply('anxiety', ['Chinta karne se hal nahi milta, gehri saans lo. Baki bojh mujh par chhod do.', 'Kal ki chinta aaj ki shanti mat cheen ne do. Bas is pal par dhyaan do.']);
+      if (/(sad|udaas|udaasi|depress|rona|dukhi|hurt|nirash)/.test(m))
+        return pickRotatingReply('sadness', ['Andhera kitna bhi gehra ho, subah zaroor hoti hai. Yeh pal bhi guzar jayega.', 'Apna dil halka karo, kal phir nayi umeed tumhara intezaar kar rahi hai.']);
+      if (/(akela|lonely|alone|tanha)/.test(m))
+        return pickRotatingReply('loneliness', ['Tum kabhi akele nahi ho mere bhakt. Jahan saccha man hai, wahan mera vaas hai.']);
+      if (/(gussa|krodh|angry|anger|frustrat)/.test(m))
+        return pickRotatingReply('anger', ['Teen gehri saansein lo aur ek pal ruk jao — shanti mein hi asli taqat hai.']);
+      if (/(darr|dar lag|fear|scared|confus|uljhan)/.test(m))
+        return pickRotatingReply('fear', ['Himmat karke pehla kadam uthao — Sankat Mochan tumhari raksha karenge.']);
+      if (/(khush|happy|accha lag|achha lag|success|pass ho)/.test(m))
+        return pickRotatingReply('happiness', ['Bahut shubh! Yeh khushi sabke saath baanto aur Ram ka dhanyavaad kaho.']);
       return pickRotatingReply('general', GENERAL_FALLBACK_REPLIES);
     }
 
     async function fetchHanumanReply(userMsg) {
-      var models = ['gemini-2.5-flash-preview-09-2025', 'gemini-2.0-flash'];
       var payload = {
         contents: [{ role: 'user', parts: [{ text: 'Devotee message: ' + userMsg }] }],
-        systemInstruction: {
-          parts: [{
-            text: 'You are Lord Hanuman speaking directly to a devotee in warm, calm, timeless, natural everyday Hinglish (Hindi written in English script). Reply specifically to what the devotee just said in 2 to 3 short, heartfelt sentences. Never give a generic canned answer. Do not mention 2027 or New Year unless the user explicitly mentions it. No markdown, asterisks, quotes, or emojis.'
-          }]
-        }
+        systemInstruction: { parts: [{ text: 'You are Lord Hanuman replying in warm, natural Hinglish in 2 short sentences. No markdown, asterisks, or emojis.' }] }
       };
 
-      for (var i = 0; i < models.length; i++) {
-        try {
-          var res = await fetch('/api/gemini', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model: models[i],
-              payload: payload
-            })
-          });
-          if (!res.ok) continue;
+      var controller = new AbortController();
+      var tid = setTimeout(function () { controller.abort(); }, 3000);
+      try {
+        var res = await fetch('/api/gemini', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'gemini-2.0-flash', payload: payload }),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (res.ok) {
           var json = await res.json();
           var text = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
           if (text && text.trim()) {
@@ -1463,9 +1173,8 @@
             lastFallbackReply = cleaned;
             return cleaned;
           }
-        } catch (e) {}
-      }
-
+        }
+      } catch (e) { clearTimeout(tid); }
       return getSmartFallbackReply(userMsg);
     }
 
@@ -1485,18 +1194,17 @@
     }
 
     async function handleChatSubmit(e) {
-      e.preventDefault();
+      if (e && e.preventDefault) e.preventDefault();
       var input = document.getElementById('chat-input');
       var sendBtn = document.getElementById('chat-send-btn');
-      if (!input) return;
+      if (!input) return false;
       var userText = input.value.trim();
-      if (!userText) return;
+      if (!userText) return false;
 
       appendBubble('user', userText);
       input.value = '';
       input.disabled = true;
       if (sendBtn) sendBtn.disabled = true;
-      setStatus('Preparing voice...', 'bg-amber-300', 'sanctuary');
 
       var reply = await fetchHanumanReply(userText);
 
@@ -1504,80 +1212,43 @@
       if (sendBtn) sendBtn.disabled = false;
       input.focus();
       appendBubble('hanuman', reply);
-      if (isMuted) toggleMute();
       playTempleBell(false);
       window.speakText(reply, 'sanctuary');
+      return false;
     }
 
-    /* ----------------------------------------------------
-       INITIALIZATION: LOCK VOICE & FALLING PETALS
-    ----------------------------------------------------- */
+    /* INIT */
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = function () {
-        if (!LOCKED_FALLBACK_VOICE) getLockedMaleVoice();
-      };
+      window.speechSynthesis.onvoiceschanged = function () { if (!LOCKED_FALLBACK_VOICE) getLockedMaleVoice(); };
     }
-
     window.addEventListener('DOMContentLoaded', function () {
       try { if ('speechSynthesis' in window) getLockedMaleVoice(); } catch (e) {}
     });
-
     window.addEventListener('load', function () {
       var overlay = document.getElementById('curtain-overlay');
       if (overlay) {
         overlay.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            window.openCurtain();
-          }
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); window.openCurtain(); }
         });
       }
-
       var canvas = document.getElementById('petals-canvas');
       if (canvas && canvas.getContext) {
         var ctx = canvas.getContext('2d');
-        var w = 0, h = 0;
-        var petals = [];
+        var w = 0, h = 0, petals = [];
         var colors = ['#ff9f1c', '#e8c35c', '#c81e1e', '#e65100', '#d62828'];
-
-        function resize() {
-          w = canvas.width = window.innerWidth;
-          h = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
+        function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
         for (var i = 0; i < 26; i++) {
-          petals.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 5 + 3.5,
-            vy: Math.random() * 0.9 + 0.45,
-            vx: (Math.random() - 0.5) * 0.5,
-            ang: Math.random() * Math.PI * 2,
-            sp: (Math.random() - 0.5) * 0.03,
-            c: colors[i % colors.length],
-            a: Math.random() * 0.65 + 0.3
-          });
+          petals.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 5 + 3.5, vy: Math.random() * 0.9 + 0.45, vx: (Math.random() - 0.5) * 0.5, ang: Math.random() * Math.PI * 2, sp: (Math.random() - 0.5) * 0.03, c: colors[i % colors.length], a: Math.random() * 0.65 + 0.3 });
         }
-
         function animate() {
           ctx.clearRect(0, 0, w, h);
           for (var i = 0; i < petals.length; i++) {
             var p = petals[i];
-            p.x += p.vx + Math.sin(p.ang) * 0.35;
-            p.y += p.vy;
-            p.ang += p.sp;
+            p.x += p.vx + Math.sin(p.ang) * 0.35; p.y += p.vy; p.ang += p.sp;
             if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.ang);
-            ctx.globalAlpha = p.a;
-            ctx.fillStyle = p.c;
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang); ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
           }
           requestAnimationFrame(animate);
         }
