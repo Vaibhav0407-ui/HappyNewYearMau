@@ -296,7 +296,7 @@
   ========================================================== -->
   <script>
     window.__curtainOpened = false;
-    window.HERO_TEXT = 'Sita Ram, Maauu... Happy New Year! Bajrangbali ka aashirvaad aapke saath hamesha bana rahe.';
+    window.HERO_TEXT = 'सीता राम मऊ! हैप्पी न्यू ईयर। बजरंगबली का आशीर्वाद आपके साथ हमेशा बना रहे।';
 
     window.openCurtain = function () {
       if (window.__curtainOpened) return;
@@ -321,7 +321,7 @@
 
       setTimeout(function () {
         try { if (typeof window.playTempleBell === 'function') window.playTempleBell(true); } catch (e) {}
-        try { if (typeof window.speakText === 'function') window.speakText(window.HERO_TEXT, 'hero'); } catch (e) {}
+        try { if (typeof window.playWelcomeMp3 === 'function') window.playWelcomeMp3(); } catch (e) {}
       }, 0);
     };
   </script>
@@ -794,7 +794,7 @@
   </div>
 
   <!-- =========================================================
-       MAIN APP SCRIPT (LOCKED MALE VOICE, AI SEEKH, CHAT & PETALS)
+       MAIN APP SCRIPT (WELCOME.MP3 + AI SEEKH + CHAT + PETALS)
   ========================================================== -->
   <script>
     var isMuted = false;
@@ -805,7 +805,7 @@
     var speakReqId = 0;
     var fallbackTimer = null;
 
-    var TTS_STYLE_PREFIX = 'Speak warmly, calmly, and naturally in an Indian male voice with authentic Hindi/Hinglish pronunciation, gentle pauses, and zero robotic English accent: ';
+    var TTS_STYLE_PREFIX = 'Speak in a deep, warm, serene, devotional Indian male voice with pure Hindi pronunciation, gentle slow pace, and welcoming smile. Say exactly: ';
     var HERO_TEXT = window.HERO_TEXT;
     var currentEmotionKey = null;
     var currentSpokenText = HERO_TEXT;
@@ -1058,6 +1058,41 @@
       }
     }
 
+    /* ----------------------------------------------------
+       PERSONAL WELCOME.MP3 PLAYER (FALLS BACK TO AI TTS)
+    ----------------------------------------------------- */
+    window.playWelcomeMp3 = function () {
+      currentSpokenText = normalizeForTts(HERO_TEXT);
+      if (isMuted) {
+        setStatus('Muted', 'bg-red-400', null);
+        return;
+      }
+      stopSpeech();
+      var reqId = speakReqId;
+      setStatus('Playing Welcome...', 'bg-amber-400', 'hero');
+
+      var audio = new Audio('welcome.mp3');
+      activeAudioEl = audio;
+      audio.onended = function () {
+        if (reqId === speakReqId) {
+          activeAudioEl = null;
+          setStatus('Audio Ready', 'bg-emerald-400', null);
+        }
+      };
+      audio.onerror = function () {
+        if (reqId === speakReqId) {
+          activeAudioEl = null;
+          window.speakText(HERO_TEXT, 'hero');
+        }
+      };
+      audio.play().catch(function () {
+        if (reqId === speakReqId) {
+          activeAudioEl = null;
+          window.speakText(HERO_TEXT, 'hero');
+        }
+      });
+    };
+
     async function fetchGeminiTts(text) {
       var clean = normalizeForTts(text);
       if (!clean) return null;
@@ -1142,7 +1177,7 @@
     function replayHeroBlessing() {
       if (isMuted) toggleMute();
       playTempleBell(false);
-      window.speakText(HERO_TEXT, 'hero');
+      window.playWelcomeMp3();
     }
 
     function replaySeekh() {
@@ -1154,7 +1189,11 @@
     function replayCurrent() {
       if (isMuted) toggleMute();
       playTempleBell(false);
-      window.speakText(currentSpokenText, currentSpokenText === normalizeForTts(HERO_TEXT) ? 'hero' : 'sanctuary');
+      if (currentSpokenText === normalizeForTts(HERO_TEXT)) {
+        window.playWelcomeMp3();
+      } else {
+        window.speakText(currentSpokenText, 'sanctuary');
+      }
     }
 
     function toggleMute() {
@@ -1466,7 +1505,7 @@
     }
 
     /* ----------------------------------------------------
-       INITIALIZATION: LOCK VOICE, PRELOAD & AUTO-PLAY GREETING
+       INITIALIZATION: LOCK VOICE & FALLING PETALS
     ----------------------------------------------------- */
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = function () {
@@ -1476,17 +1515,6 @@
 
     window.addEventListener('DOMContentLoaded', function () {
       try { if ('speechSynthesis' in window) getLockedMaleVoice(); } catch (e) {}
-
-      // Preload greeting into AUDIO_CACHE and attempt auto-play immediately
-      try {
-        fetchGeminiTts(HERO_TEXT).catch(function () {});
-      } catch (e) {}
-
-      setTimeout(function () {
-        if (!window.__curtainOpened) {
-          try { window.speakText(HERO_TEXT, 'hero'); } catch (e) {}
-        }
-      }, 350);
     });
 
     window.addEventListener('load', function () {
